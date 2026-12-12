@@ -1,6 +1,6 @@
-import { getFileName } from "./getFileName";
-import { parseDict, parseList } from "./parseElements";
-import type { PluginType } from "./types";
+import { getFileName } from "./getFileName.js";
+import { parseDict, parseList } from "./parseElements.js";
+import type { PluginType } from "./types.js";
 const parser = new DOMParser();
 
 // Fetches a file as text
