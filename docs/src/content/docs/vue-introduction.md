@@ -34,3 +34,5 @@ The `<GalaxyCharts>` core component is shipped by [Galaxy Charts UI](/galaxy-cha
 | **specs**      | Dictionary | Static specification values defined in the XML wrapper.                                                                                                     |
 | **tracks**     | Array      | Track configuration values for the plugin, as specified in the XML wrapper.                                                                                 |
 | **update**     | Function   | Call `update({ settings, tracks })` to update settings and tracks. Applies changes by merging with current settings tracks.                                 |
+
+Values a plugin fills in itself, such as a genome matched to the dataset, are not changes the user made. Call `update({ defaults: true, settings, tracks })` for them, so a saved visualization stays saved.

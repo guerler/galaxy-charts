@@ -127,6 +127,28 @@ describe("build user interface", () => {
             expect(saved()).toEqual([false, true]);
         });
 
+        test("defaults the plugin fills in keep a saved state saved", async () => {
+            const { wrapper, saved } = await opened();
+            wrapper.vm["update"]({ defaults: true, settings: { locus: "chr2:1-100" } });
+            wrapper.vm["update"]({ settings: { locus: "chr2:1-100" } });
+            wrapper.vm["update"]({ settings: { locus: "chr1:1-100" } });
+            expect(saved()).toEqual([true, true, false]);
+        });
+
+        test("defaults do not save unsaved work", async () => {
+            const { wrapper, saved } = await opened();
+            wrapper.vm["update"]({ settings: { locus: "chr2:1-100" } });
+            wrapper.vm["update"]({ defaults: true, settings: { locus: "chr3:1-100" } });
+            wrapper.vm["update"]({ settings: { locus: "chr1:1-100" } });
+            expect(saved()).toEqual([false, false, true]);
+        });
+
+        test("defaults for settings and tracks together are one saved state", async () => {
+            const { wrapper, saved } = await opened();
+            wrapper.vm["update"]({ defaults: true, settings: { locus: "chr2:1-100" }, tracks: [{ name: "a" }] });
+            expect(saved()).toEqual([true, true]);
+        });
+
         test("a rename is a change", async () => {
             const { wrapper, saved } = await opened();
             wrapper.vm["updateVisualizationTitle"]("Renamed");

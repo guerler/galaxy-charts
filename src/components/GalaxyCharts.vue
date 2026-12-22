@@ -71,6 +71,9 @@ const datasetId = computed(() => visualizationConfig.dataset_id || "");
 // The loaded state, which unsaved changes are compared against
 let savedState: string | undefined = parsed && currentState();
 
+// Set while defaults the plugin filled in are applied, which a saved state takes on
+let keepSaved = false;
+
 // Get visualization dataset url
 const datasetUrl = computed(() => {
     if (datasetId.value) {
@@ -121,9 +124,17 @@ function currentState(): string {
     return JSON.stringify([serialize(), currentVisualizationTitle.value]);
 }
 
+// Whether the current state is the saved one
+function isSaved(): boolean {
+    return savedState !== undefined && currentState() === savedState;
+}
+
 // Send a message to the parent container
 function postMessage() {
-    const visualizationSaved = savedState !== undefined && currentState() === savedState;
+    if (keepSaved) {
+        savedState = currentState();
+    }
+    const visualizationSaved = isSaved();
     try {
         window.parent.postMessage(
             {
@@ -224,7 +235,8 @@ function fail(message: string): SaveResultType {
 }
 
 // Event handler for updating settings and tracks
-function update({ collapse, settings, tab, tracks, transcripts }: EmitUpdateType) {
+function update({ collapse, defaults, settings, tab, tracks, transcripts }: EmitUpdateType) {
+    keepSaved = !!defaults && isSaved();
     if (collapse !== undefined) {
         updateCollapse(collapse);
     }
@@ -246,6 +258,7 @@ function update({ collapse, settings, tab, tracks, transcripts }: EmitUpdateType
     if (transcripts) {
         updateTranscripts([...transcripts]);
     }
+    keepSaved = false;
 }
 </script>
 

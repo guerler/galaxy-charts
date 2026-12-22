@@ -1,6 +1,8 @@
 /** Emits */
 export interface EmitUpdateType {
     collapse?: boolean;
+    /** The values are defaults the plugin filled in itself, so a saved state stays saved. */
+    defaults?: boolean;
     settings?: InputValuesType;
     tab?: TabType;
     tracks?: Array<InputValuesType>;
